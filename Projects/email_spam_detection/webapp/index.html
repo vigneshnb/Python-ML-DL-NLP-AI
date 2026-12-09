@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailGuard · Spam Detection</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" class="brand-icon" aria-hidden="true">
+        <path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="currentColor" opacity=".15"/>
+        <path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>MailGuard</span>
+    </div>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search this folder…" autocomplete="off" />
+    </div>
+    <div class="status" id="apiStatus" title="API status">
+      <span class="dot"></span><span class="status-text">Connecting…</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar">
+      <button class="btn btn-primary btn-block" data-view="check">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Check email
+      </button>
+
+      <ul class="nav">
+        <li><a href="#inbox" data-view="inbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6l2-8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>Inbox</span><span class="badge" id="badgeInbox">0</span></a></li>
+        <li><a href="#spam" data-view="spam">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <span>Spam · Quarantine</span><span class="badge badge-spam" id="badgeSpam">0</span></a></li>
+        <li><a href="#dashboard" data-view="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Dashboard</span></a></li>
+      </ul>
+
+      <div class="simulate">
+        <div class="simulate-title">Simulate incoming mail</div>
+        <p class="muted small">Sends random emails from your dataset through <code>/predict</code>.</p>
+        <div class="simulate-row">
+          <select id="simCount">
+            <option>5</option><option selected>10</option><option>25</option><option>50</option>
+          </select>
+          <button class="btn" id="simBtn">Run</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main">
+      <!-- Check email -->
+      <section class="view" id="view-check" hidden>
+        <div class="check-grid">
+          <form class="card" id="checkForm">
+            <h2>Check an email</h2>
+            <p class="muted">The text is cleaned, vectorized and scored by your trained Naive Bayes model through <code>POST /predict</code>.</p>
+            <div class="field-row">
+              <label class="field"><span>From</span><input id="fSender" type="text" placeholder="sender@example.com" /></label>
+              <label class="field"><span>Subject</span><input id="fSubject" type="text" placeholder="(optional)" /></label>
+            </div>
+            <label class="field"><span>Email body</span>
+              <textarea id="fBody" rows="9" placeholder="Paste or type the email text…" required></textarea>
+            </label>
+            <div class="form-foot">
+              <label class="check"><input type="checkbox" id="fDeliver" checked /> Deliver to Inbox / Quarantine</label>
+              <div class="examples">
+                <button type="button" class="link" data-example="spam">Spam example</button>
+                <button type="button" class="link" data-example="ham">Ham example</button>
+              </div>
+              <button class="btn btn-primary" type="submit" id="checkBtn">Classify</button>
+            </div>
+          </form>
+
+          <div class="card result" id="result">
+            <div class="result-empty">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+              <p>The prediction will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mail folders -->
+      <section class="view mail" id="view-mail" hidden>
+        <div class="list-pane">
+          <div class="list-head">
+            <h2 id="folderTitle">Inbox</h2>
+            <span class="muted small" id="folderCount"></span>
+            <button class="icon-btn" id="refreshBtn" title="Refresh">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <ul class="mail-list" id="mailList"></ul>
+          <div class="pager" id="pager">
+            <button class="btn btn-small" id="prevPage">‹ Newer</button>
+            <span class="muted small" id="pageInfo"></span>
+            <button class="btn btn-small" id="nextPage">Older ›</button>
+          </div>
+        </div>
+        <article class="read-pane" id="readPane">
+          <div class="read-empty muted">Select an email to read it.</div>
+        </article>
+      </section>
+
+      <!-- Dashboard -->
+      <section class="view" id="view-dashboard" hidden>
+        <h2 class="page-title">Monitoring dashboard</h2>
+        <div class="tiles" id="tiles"></div>
+        <div class="dash-grid">
+          <div class="card">
+            <h3>Emails per day</h3>
+            <div class="legend"><span class="sw sw-ham"></span>Ham <span class="sw sw-spam"></span>Spam</div>
+            <div class="bars" id="bars"></div>
+          </div>
+          <div class="card">
+            <h3>Recently quarantined</h3>
+            <ul class="mini-list" id="recentSpam"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
