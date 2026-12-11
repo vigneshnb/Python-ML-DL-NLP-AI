@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsroom Router · News Classification</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">N</span>
+    <div>
+      <div class="brand-name">Newsroom Router</div>
+      <div class="brand-sub">Linear SVM · TF-IDF · auto-routing</div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="kpi-v" id="kTotal">0</span><span class="kpi-l">routed</span></div>
+    <div class="kpi"><span class="kpi-v warn" id="kReview">0</span><span class="kpi-l">needs review</span></div>
+    <div class="kpi"><span class="kpi-v" id="kEdited">0</span><span class="kpi-l">re-routed by editor</span></div>
+    <div class="kpi live-kpi" id="liveBox" title="Automatic ingestion status">
+      <span class="live-dot" id="liveDot"></span>
+      <span class="kpi-l" id="liveText">idle</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="btnReplay" title="Stream articles from data/raw as if they were arriving live">▶ Live replay</button>
+    <button class="btn" data-open="sourcesModal">Sources</button>
+    <button class="btn" data-open="importModal">Import CSV</button>
+    <button class="btn primary" data-open="addModal">+ Add news</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-title">Feeds</div>
+    <nav id="feedNav"></nav>
+    <div class="side-title">Routing mix</div>
+    <div class="mix" id="mixBar"></div>
+    <div class="mix-legend" id="mixLegend"></div>
+    <div class="side-foot">
+      <a href="/docs" target="_blank">API docs ↗</a>
+      <a href="#" id="exportLink">Export this feed (CSV) ↓</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="toolbar">
+      <h1 id="feedTitle">All news</h1>
+      <div class="toolbar-right">
+        <input type="search" id="search" placeholder="Search headlines and text…">
+        <div class="seg">
+          <button id="viewList" class="on">List</button>
+          <button id="viewBoard">Board</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="listView" class="list"></section>
+    <section id="boardView" class="board hidden"></section>
+    <div class="more-wrap"><button class="btn ghost hidden" id="btnMore">Load more</button></div>
+  </main>
+</div>
+
+<!-- Add news -->
+<div class="modal hidden" id="addModal">
+  <div class="sheet">
+    <div class="sheet-head"><h2>Add a news article</h2><button class="x" data-close>×</button></div>
+    <label>Headline<input id="fHeadline" placeholder="e.g. India beat Australia by six wickets to win the series"></label>
+    <label>Article text<textarea id="fBody" rows="6" placeholder="Paste the article or its summary…"></textarea></label>
+    <label>Source<input id="fSource" value="newsroom desk"></label>
+    <div id="preview" class="preview hidden"></div>
+    <div class="sheet-foot">
+      <button class="btn" id="btnPreview">Preview category</button>
+      <button class="btn primary" id="btnRoute">Classify &amp; route</button>
+    </div>
+  </div>
+</div>
+
+<!-- Import CSV -->
+<div class="modal hidden" id="importModal">
+  <div class="sheet">
+    <div class="sheet-head"><h2>Import news from CSV</h2><button class="x" data-close>×</button></div>
+    <p class="hint">Columns: <code>headline</code> and/or <code>body</code> (also accepts <code>news_headline</code>, <code>news_article</code>, <code>title</code>, <code>text</code>, <code>url</code>). Every row is classified and routed.</p>
+    <input type="file" id="csvFile" accept=".csv,text/csv">
+    <label>Source label<input id="csvSource" value="csv import"></label>
+    <div id="importResult" class="preview hidden"></div>
+    <div class="sheet-foot"><button class="btn primary" id="btnImport">Import &amp; route</button></div>
+  </div>
+</div>
+
+<!-- Sources -->
+<div class="modal hidden" id="sourcesModal">
+  <div class="sheet wide">
+    <div class="sheet-head"><h2>Automatic news sources</h2><button class="x" data-close>×</button></div>
+    <div class="poller-bar">
+      <span id="pollerStatus">—</span>
+      <span class="grow"></span>
+      <button class="btn" id="btnPollNow">Poll now</button>
+      <button class="btn" id="btnPoller">Stop poller</button>
+    </div>
+    <div id="sourceList" class="sources"></div>
+    <div class="add-source">
+      <input id="sName" placeholder="Name (e.g. Reuters Tech)">
+      <input id="sUrl" placeholder="RSS / Atom feed URL">
+      <button class="btn primary" id="btnAddSource">Add feed</button>
+    </div>
+    <p class="hint">Any system can also push articles to <code>POST /api/news</code> with <code>{"headline","body","source","url"}</code> — they are classified and routed instantly.</p>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

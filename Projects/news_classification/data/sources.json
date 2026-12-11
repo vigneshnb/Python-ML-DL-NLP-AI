@@ -1,0 +1,63 @@
+[
+  {
+    "name": "BBC News - World",
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "enabled": true,
+    "id": 1,
+    "last_ok": true,
+    "last_items": 24,
+    "last_polled": "2026-12-11T13:17:06+00:00",
+    "last_new": 0,
+    "last_duration": 2.58
+  },
+  {
+    "name": "BBC News - Technology",
+    "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+    "enabled": true,
+    "id": 2,
+    "last_ok": true,
+    "last_items": 21,
+    "last_polled": "2026-12-11T13:17:07+00:00",
+    "last_new": 0,
+    "last_duration": 1.64
+  },
+  {
+    "name": "BBC Sport",
+    "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+    "enabled": true,
+    "id": 3,
+    "last_ok": true,
+    "last_items": 71,
+    "last_polled": "2026-12-11T13:17:09+00:00",
+    "last_new": 0,
+    "last_duration": 1.93
+  },
+  {
+    "name": "BBC News - Science",
+    "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "enabled": true,
+    "id": 4,
+    "last_ok": true,
+    "last_items": 42,
+    "last_polled": "2026-12-11T13:17:10+00:00",
+    "last_new": 0,
+    "last_duration": 0.68
+  },
+  {
+    "name": "BBC News - Entertainment",
+    "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+    "enabled": true,
+    "id": 5,
+    "last_ok": true,
+    "last_items": 26,
+    "last_polled": "2026-12-11T13:17:10+00:00",
+    "last_new": 0,
+    "last_duration": 0.36
+  },
+  {
+    "name": "The Hindu - National",
+    "url": "https://www.thehindu.com/news/national/feeder/default.rss",
+    "enabled": false,
+    "id": 6
+  }
+]
