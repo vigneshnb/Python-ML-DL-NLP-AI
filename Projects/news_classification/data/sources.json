@@ -5,10 +5,10 @@
     "enabled": true,
     "id": 1,
     "last_ok": true,
-    "last_items": 24,
-    "last_polled": "2026-12-11T13:17:06+00:00",
-    "last_new": 0,
-    "last_duration": 2.58
+    "last_items": 29,
+    "last_polled": "2026-12-18T06:21:49+00:00",
+    "last_new": 29,
+    "last_duration": 0.72
   },
   {
     "name": "BBC News - Technology",
@@ -17,9 +17,9 @@
     "id": 2,
     "last_ok": true,
     "last_items": 21,
-    "last_polled": "2026-12-11T13:17:07+00:00",
-    "last_new": 0,
-    "last_duration": 1.64
+    "last_polled": "2026-12-18T06:21:50+00:00",
+    "last_new": 12,
+    "last_duration": 0.41
   },
   {
     "name": "BBC Sport",
@@ -27,10 +27,10 @@
     "enabled": true,
     "id": 3,
     "last_ok": true,
-    "last_items": 71,
-    "last_polled": "2026-12-11T13:17:09+00:00",
-    "last_new": 0,
-    "last_duration": 1.93
+    "last_items": 59,
+    "last_polled": "2026-12-18T06:21:50+00:00",
+    "last_new": 49,
+    "last_duration": 0.88
   },
   {
     "name": "BBC News - Science",
@@ -39,9 +39,9 @@
     "id": 4,
     "last_ok": true,
     "last_items": 42,
-    "last_polled": "2026-12-11T13:17:10+00:00",
-    "last_new": 0,
-    "last_duration": 0.68
+    "last_polled": "2026-12-18T06:21:51+00:00",
+    "last_new": 18,
+    "last_duration": 0.28
   },
   {
     "name": "BBC News - Entertainment",
@@ -49,10 +49,10 @@
     "enabled": true,
     "id": 5,
     "last_ok": true,
-    "last_items": 26,
-    "last_polled": "2026-12-11T13:17:10+00:00",
-    "last_new": 0,
-    "last_duration": 0.36
+    "last_items": 17,
+    "last_polled": "2026-12-18T06:21:51+00:00",
+    "last_new": 16,
+    "last_duration": 0.43
   },
   {
     "name": "The Hindu - National",

@@ -1,0 +1,6 @@
+*.ipynb_checkpoints
+legal_docs.csv
+
+knowledge_base_improved 1.csv
+AcmeRetail_Products_70000.csv
+Amazon-Products.csv
